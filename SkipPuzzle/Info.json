@@ -1,0 +1,12 @@
+{
+  "Id": "SkipPuzzle",
+  "DisplayName": "Skip Puzzle",
+  "Author": "chen8chen6",
+  "Version": "0.0.1",
+  "ManagerVersion": "0.25.0",
+  "Requirements": [],
+  "AssemblyName": "SkipPuzzle.dll",
+  "EntryMethod": "SkipPuzzle.Main.Load",
+  "HomePage": "https://github.com/chen8chen6/RT_Mod_SkipPuzzle",
+  "Repository": "https://raw.githubusercontent.com/chen8chen6/RT_Mod_SkipPuzzle/main/Repository.json"
+}
