@@ -11,6 +11,7 @@ namespace SkipPuzzle
         static bool Load(UnityModManager.ModEntry modEntry)
         {
             modEntry.OnToggle = OnToggle;
+            Logger.SetLogger(modEntry.Logger);
 
             var harmony = new Harmony(modEntry.Info.Id);
             harmony.PatchAll(Assembly.GetExecutingAssembly());
