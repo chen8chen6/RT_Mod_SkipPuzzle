@@ -20,12 +20,11 @@ namespace SkipPuzzle
             {
                 //Main Campaign
                 //Ch1: Before escaping from Rykad
-                new EuracV(),       //Navigator's Station
-                new RykadMinoris(), //Rykad
+                new VoidShipShrine(),   //虚空舰教堂
+                new EuracV(),           //导航者星站
+                new RykadMinoris(),     //小莱卡德
+                new ElectrondynamicCenobium(),  //电僧修会
 
-                //DLC1 Void Shadows
-                //Ch1
-                new VoidShipShrine()
             };
 
             foreach (PuzzleHelper helper in helpers)

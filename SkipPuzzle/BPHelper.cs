@@ -42,14 +42,22 @@ namespace SkipPuzzle
             return ah.Actions.Actions[idx];
         }
 
+        public static void SetCheckerAlwaysReturnTrue(ConditionsChecker checker)
+        {
+            if (null != checker) 
+                checker.Conditions = null;
+        }
+
         public static void SetCheckerAlwaysReturnTrue(Conditional checker)
         {
-            checker.ConditionsChecker.Conditions = null;
+            if (null != checker)
+                SetCheckerAlwaysReturnTrue(checker.ConditionsChecker);
         }
 
         public static void SetCheckerAlwaysReturnTrue(BlueprintEtude checker)
         {
-            checker.ActivationCondition.Conditions = null;
+            if (null != checker)
+                SetCheckerAlwaysReturnTrue(checker.ActivationCondition);
         }
 
         public static bool HasEnoughActions(ActionList al, int num = 1)

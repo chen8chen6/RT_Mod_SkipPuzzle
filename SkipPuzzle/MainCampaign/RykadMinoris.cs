@@ -7,7 +7,7 @@ namespace SkipPuzzle.MainCampaign
 {
     internal class RykadMinoris : PuzzleHelper
     {
-        //Upper Street
+        //Location: The UpperWay
         protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
         {
             var checkSafe = ResourcesLibrary.TryGetBlueprint<ActionsHolder>(AssetID.ActionHolder.CHECK_SAFE);
