@@ -43,7 +43,7 @@ namespace SkipPuzzle.MainCampaign
         {
             Conditional checkerMutantLoot = BPHelper.GetChecker(AssetID.ActionsHolder.ACTIVE_MIXER, 0, ref __instance);
             ActionList showMutantLoot = checkerMutantLoot?.IfTrue;
-            if (null == showMutantLoot || !showMutantLoot.HasActions)
+            if (!BPHelper.HasEnoughActions(showMutantLoot))
                 return null;
 
             return showMutantLoot.Actions[0];
@@ -53,7 +53,7 @@ namespace SkipPuzzle.MainCampaign
         {
             Conditional checkerMutantLoot = BPHelper.GetChecker(AssetID.ActionsHolder.ACTIVE_MIXER, 0, ref __instance);
             ActionList? failActions = checkerMutantLoot?.IfFalse;
-            if (null == failActions || !failActions.HasActions)
+            if (!BPHelper.HasEnoughActions(failActions))
                 return null;
 
             Conditional checkerWiredLoot = failActions.Actions[0] as Conditional;

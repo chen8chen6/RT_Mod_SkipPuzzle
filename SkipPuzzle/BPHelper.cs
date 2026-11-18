@@ -2,6 +2,7 @@ using Kingmaker.AreaLogic.Etudes;
 using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.Designers.EventConditionActionSystem.Actions;
 using Kingmaker.ElementsSystem;
+using System.Data;
 
 namespace SkipPuzzle
 {
@@ -15,6 +16,19 @@ namespace SkipPuzzle
 
             ah.Actions = actions;
             return true;
+        }
+
+        public static bool SetActions(string[] guidList, ActionList actions, ref BlueprintsCache __instance)
+        {
+            int cnt = 0;
+            foreach (var guid in guidList)
+            {
+                if (SetActions(guid, actions, ref __instance))
+                    ++cnt;
+                else
+                    break;
+            }
+            return cnt == guidList.Length;
         }
 
         public static Conditional GetChecker(string guid, int idx, ref BlueprintsCache __instance)
@@ -37,5 +51,13 @@ namespace SkipPuzzle
         {
             checker.ActivationCondition.Conditions = null;
         }
+
+        public static bool HasEnoughActions(ActionList al, int num = 1)
+        {
+            return null != al
+                && al.HasActions
+                && al.Actions.Length >= num;
+        }
+        public static bool HasEnoughActions(ActionsHolder ah, int num = 1) { return (null != ah) && HasEnoughActions(ah.Actions, num); }
     }
 }

@@ -21,6 +21,7 @@ namespace SkipPuzzle
                 //Main Campaign
                 //Ch1: Before escaping from Rykad
                 new EuracV(),       //Navigator's Station
+                new RykadMinoris(), //Rykad
 
                 //DLC1 Void Shadows
                 //Ch1
