@@ -1,12 +1,6 @@
 ﻿using HarmonyLib;
 using Kingmaker.Blueprints.JsonSystem;
-using Kingmaker.UnitLogic.Abilities.Blueprints;
-using SkipPuzzle.DLC1_Into_Void;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using SkipPuzzle.DLC1_Void_Shadows;
 
 namespace SkipPuzzle
 {
