@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using Kingmaker.Blueprints.JsonSystem;
 using SkipPuzzle.DLC1_Void_Shadows;
+using SkipPuzzle.MainCampaign;
 
 namespace SkipPuzzle
 {
@@ -15,7 +16,16 @@ namespace SkipPuzzle
             if (loaded) return;
             loaded = true;
 
-            var helpers = new PuzzleHelper[] { new VoidShipShrine() };
+            var helpers = new PuzzleHelper[]
+            {
+                //Main Campaign
+                //Ch1: Before escaping from Rykad
+                new EuracV(),       //Navigator's Station
+
+                //DLC1 Void Shadows
+                //Ch1
+                new VoidShipShrine()
+            };
 
             foreach (PuzzleHelper helper in helpers)
                 helper.SkipPuzzle(ref __instance);
@@ -25,6 +35,17 @@ namespace SkipPuzzle
 
     internal abstract class PuzzleHelper
     {
-        public abstract void SkipPuzzle(ref BlueprintsCache __instance);
+        public void SkipPuzzle(ref BlueprintsCache __instance)
+        {
+            Logger.Info($"SkipPuzzle: {this.GetType().Name}");
+            bool isSucc = SkipPuzzle_impl(ref __instance);
+
+            if (isSucc)
+                Logger.Info($"SkipPuzzle: {this.GetType().Name} successed");
+            else
+                Logger.Error($"SkipPuzzle: {this.GetType().Name} failed");
+        }
+
+        protected abstract bool SkipPuzzle_impl(ref BlueprintsCache __instance);
     }
 }

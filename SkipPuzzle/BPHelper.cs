@@ -1,23 +1,20 @@
 using Kingmaker.AreaLogic.Etudes;
-using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.JsonSystem;
-using Kingmaker.Cheats;
 using Kingmaker.Designers.EventConditionActionSystem.Actions;
-using Kingmaker.Designers.EventConditionActionSystem.Conditions;
 using Kingmaker.ElementsSystem;
-using UnityEngine;
-using static UnityEngine.VFX.VFXTypeAttribute;
 
 namespace SkipPuzzle
 {
     internal class BPHelper
     {
-        public static void SetActions(string guid, ActionList actions, ref BlueprintsCache __instance)
+        public static bool SetActions(string guid, ActionList actions, ref BlueprintsCache __instance)
         {
             ActionsHolder ah = (ActionsHolder)__instance.Load(guid);
-            if (null == ah) return;
+            if (null == ah)
+                return false;
 
             ah.Actions = actions;
+            return true;
         }
 
         public static Conditional GetChecker(string guid, int idx, ref BlueprintsCache __instance)

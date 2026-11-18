@@ -11,10 +11,10 @@ namespace SkipPuzzle.DLC1_Void_Shadows
 {
     internal class VoidShipShrine : PuzzleHelper
     {
-        public override void SkipPuzzle(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
         {
-            SkipFuriaPuzzle(ref __instance);
-            SkipReliquaryRiddle();
+            return SkipFuriaPuzzle(ref __instance)
+                & SkipReliquaryRiddle();
         }
 
         /**
@@ -23,7 +23,7 @@ namespace SkipPuzzle.DLC1_Void_Shadows
         *         踩上压力板A, 且PuzzleFlag==5时, 播放cutscene PuzzleFinished.
         * 现逻辑: 按下按钮后, 将PuzzleFlag设为5, 播放cutscene PuzzleFinished.
         */
-        private void SkipFuriaPuzzle(ref BlueprintsCache __instance)
+        private bool SkipFuriaPuzzle(ref BlueprintsCache __instance)
         {
             string[] allPlates =
             {
@@ -31,26 +31,41 @@ namespace SkipPuzzle.DLC1_Void_Shadows
                 AssetID.BP_ScriptZone.Plate_I, AssetID.BP_ScriptZone.Plate_A,
             };
 
-            ActionsHolder button = (ActionsHolder)__instance.Load(AssetID.ActionsHolder.ActiveButton);
-            var lastPlate = ResourcesLibrary.TryGetBlueprint<BlueprintScriptZone>(AssetID.BP_ScriptZone.Plate_A);
-            if (null == button || null == lastPlate)
-                return;
-
-            //Solve puzzle on button pressed
-            var introPuzzle = button.Actions.Actions;
-            var checker = (Conditional)lastPlate.EnterActions.Actions[1];
-            var solvePuzzle = new ActionList()
-                { Actions = introPuzzle.AddRangeToArray(checker.IfTrue.Actions) };
-
-            BPHelper.SetActions(AssetID.ActionsHolder.ActiveButton, solvePuzzle, ref __instance);
-
-            //Clear FURIA's EnterActions
-            foreach (var plateId in allPlates)
+            bool isSucc = false;
+            do
             {
-                var plate = ResourcesLibrary.TryGetBlueprint<BlueprintScriptZone>(plateId);
-                if (null != plate)
+                ActionsHolder button = (ActionsHolder)__instance.Load(AssetID.ActionsHolder.ActiveButton);
+                var lastPlate = ResourcesLibrary.TryGetBlueprint<BlueprintScriptZone>(AssetID.BP_ScriptZone.Plate_A);
+                if (null == button || null == lastPlate)
+                    break;
+
+                //Solve puzzle on button pressed
+                var introPuzzle = button.Actions.Actions;
+                var checker = (Conditional)lastPlate.EnterActions.Actions[1];
+                var solvePuzzle = new ActionList()
+                    { Actions = introPuzzle.AddRangeToArray(checker.IfTrue.Actions) };
+
+                if (!BPHelper.SetActions(AssetID.ActionsHolder.ActiveButton, solvePuzzle, ref __instance))
+                    break;
+
+                //Clear FURIA's EnterActions
+                int cnt = 0;
+                foreach (var plateId in allPlates)
+                {
+                    var plate = ResourcesLibrary.TryGetBlueprint<BlueprintScriptZone>(plateId);
+                    if (null == plate)
+                        break;
+
                     plate.EnterActions = null;
-            }
+                    ++cnt;
+                }
+                if (allPlates.Length != cnt)
+                    break;
+
+                isSucc = true;
+            } while (false);
+
+            return isSucc;
         }
 
         /**
@@ -58,31 +73,45 @@ namespace SkipPuzzle.DLC1_Void_Shadows
          *        回答最后一个问题后, 如果答案正确, 且ReliquaryRiddle >= 4, 则解开谜题.
          * 现逻辑: 回答最后一个问题后, 无论答案是否正确, 如果ReliquaryRiddle >= 0, 则解开谜题.
          */
-        private void SkipReliquaryRiddle()
+        private bool SkipReliquaryRiddle()
         {
             string[] wrongAns = { AssetID.BP_Answer.Duty, AssetID.BP_Answer.Loyalty, AssetID.BP_Answer.Martyrdom };
             BlueprintAnswer Q4RightAns = ResourcesLibrary.TryGetBlueprint<BlueprintAnswer>(AssetID.BP_Answer.Purity);
             BlueprintCue riddleSolved = ResourcesLibrary.TryGetBlueprint<BlueprintCue>(AssetID.BP_Cue.AnswerAllQuestions);
-            if (null == Q4RightAns || null == riddleSolved)
-                return;
+            bool isSucc = false;
+            do
+            {
+                if (null == Q4RightAns || null == riddleSolved)
+                    break;
 
-            //Riddle solved when ReliquaryRiddle >= 0
-            if (null == riddleSolved.Conditions
-                || !riddleSolved.Conditions.HasConditions)
-                return;
+                //Riddle solved when ReliquaryRiddle >= 0
+                if (null == riddleSolved.Conditions
+                    || !riddleSolved.Conditions.HasConditions)
+                    break;
 
-            FlagInRange checker = riddleSolved.Conditions.Conditions[0] as FlagInRange;
-            if (null != checker)
+                FlagInRange checker = riddleSolved.Conditions.Conditions[0] as FlagInRange;
+                if (null == checker)
+                    break;
+
                 checker.MinValue = 0;
 
-            //SolvePuzzle on question 4 answerd, correctly or not
-            foreach (var ansId in wrongAns)
-            {
-                var ans = ResourcesLibrary.TryGetBlueprint<BlueprintAnswer>(ansId);
-                if (null == ans) return;
+                //SolvePuzzle on question 4 answerd, correctly or not
+                int cnt = 0;
+                foreach (var ansId in wrongAns)
+                {
+                    var ans = ResourcesLibrary.TryGetBlueprint<BlueprintAnswer>(ansId);
+                    if (null == ans)
+                        break;
 
-                ans.NextCue = Q4RightAns.NextCue;
-            }
+                    ans.NextCue = Q4RightAns.NextCue;
+                    ++cnt;
+                }
+                if (wrongAns.Length != cnt)
+                    break;
+
+                isSucc = true;
+            } while (false);
+            return isSucc;
         }
 
         private class AssetID
