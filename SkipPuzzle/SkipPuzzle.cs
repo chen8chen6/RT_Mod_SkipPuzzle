@@ -23,7 +23,10 @@ namespace SkipPuzzle
                 new VoidShipShrine(),   //虚空舰教堂
                 new EuracV(),           //导航者星站
                 new RykadMinoris(),     //小莱卡德
-                new ElectrondynamicCenobium(),  //电僧修会
+                new ElectrondynamicCenobium(),  //电驱修会
+
+                //Ch2: 
+                new Footfall(),         //落脚港
 
             };
 

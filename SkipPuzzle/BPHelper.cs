@@ -1,4 +1,5 @@
 using Kingmaker.AreaLogic.Etudes;
+using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.Designers.EventConditionActionSystem.Actions;
 using Kingmaker.ElementsSystem;
@@ -40,6 +41,26 @@ namespace SkipPuzzle
         {
             var ah = (ActionsHolder)__instance.Load(guid);
             return ah.Actions.Actions[idx];
+        }
+
+        public static UnlockFlag Action_UnlockFlag(string flagId, int val)
+        {
+            var flag = ResourcesLibrary.TryGetBlueprint<BlueprintUnlockableFlag>(flagId);
+            if (null == flag) return null;
+
+            return new UnlockFlag()
+            {
+                m_flag = flag.ToReference<BlueprintUnlockableFlagReference>(),
+                flagValue = val,
+            };
+        }
+
+        public static LockFlag Action_LockFlag(string flagId)
+        {
+            var flag = ResourcesLibrary.TryGetBlueprint<BlueprintUnlockableFlag>(flagId);
+            if (null == flag) return null;
+
+            return new LockFlag() { m_Flag = flag.ToReference<BlueprintUnlockableFlagReference>() };
         }
 
         public static void SetCheckerAlwaysReturnTrue(ConditionsChecker checker)
