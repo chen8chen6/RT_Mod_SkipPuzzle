@@ -40,7 +40,9 @@ namespace SkipPuzzle
         public static GameAction GetAction(string guid, int idx, ref BlueprintsCache __instance)
         {
             var ah = (ActionsHolder)__instance.Load(guid);
-            return ah.Actions.Actions[idx];
+            return HasEnoughActions(ah, idx + 1)
+                ? ah.Actions.Actions[idx]
+                : null;
         }
 
         public static UnlockFlag Action_UnlockFlag(string flagId, int val)
