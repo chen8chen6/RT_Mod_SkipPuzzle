@@ -39,13 +39,27 @@ namespace SkipPuzzle
     {
         public void SkipPuzzle(ref BlueprintsCache __instance)
         {
-            Logger.Info($"SkipPuzzle: {this.GetType().Name}");
-            bool isSucc = SkipPuzzle_impl(ref __instance);
+            string name = this.GetType().Name;
+            string paddedName = name.PadRight(32);
+            if (name.Length <= 16)
+                paddedName = paddedName.Substring(0, 16);
+            else if (name.Length <= 24)
+                paddedName = paddedName.Substring(0, 24);
+
+            bool isSucc = false;
+            try
+            {
+                isSucc = SkipPuzzle_impl(ref __instance);
+            }
+            catch (Exception e)
+            {
+                Logger.Error("Exception: " + e.ToString());
+            }
 
             if (isSucc)
-                Logger.Info($"SkipPuzzle: {this.GetType().Name} successed");
+                Logger.Info($"SkipPuzzle: {paddedName} - Successed");
             else
-                Logger.Error($"SkipPuzzle: {this.GetType().Name} failed");
+                Logger.Error($"SkipPuzzle: {paddedName} - Failed");
         }
 
         protected abstract bool SkipPuzzle_impl(ref BlueprintsCache __instance);

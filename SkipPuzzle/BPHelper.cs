@@ -1,9 +1,10 @@
 using Kingmaker.AreaLogic.Etudes;
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.JsonSystem;
+using Kingmaker.Blueprints.Quests;
 using Kingmaker.Designers.EventConditionActionSystem.Actions;
+using Kingmaker.Designers.Quests.Common;
 using Kingmaker.ElementsSystem;
-using System.Data;
 
 namespace SkipPuzzle
 {
@@ -34,15 +35,16 @@ namespace SkipPuzzle
 
         public static Conditional GetChecker(string guid, int idx, ref BlueprintsCache __instance)
         {
-            return (Conditional)GetAction(guid, idx, ref __instance);
+            return GetAction(guid, idx, ref __instance) as Conditional;
         }
 
         public static GameAction GetAction(string guid, int idx, ref BlueprintsCache __instance)
         {
             var ah = (ActionsHolder)__instance.Load(guid);
-            return HasEnoughActions(ah, idx + 1)
-                ? ah.Actions.Actions[idx]
-                : null;
+            if (!HasEnoughActions(ah, idx + 1))
+                return null;
+
+            return ah.Actions.Actions[idx];
         }
 
         public static UnlockFlag Action_UnlockFlag(string flagId, int val)
@@ -56,6 +58,31 @@ namespace SkipPuzzle
                 flagValue = val,
             };
         }
+
+        public static GiveObjective Action_GiveObjective(string objectiveId)
+        {
+            var objective = ResourcesLibrary.TryGetBlueprint<BlueprintQuestObjective>(objectiveId);
+            var objRef = objective?.ToReference<BlueprintQuestObjectiveReference>();
+
+            if (null == objRef) return null;
+
+            return new GiveObjective() { m_Objective = objRef };
+        }
+
+        public static SetObjectiveStatus Action_CompleteObjective(string objectiveId)
+        {
+            var objective = ResourcesLibrary.TryGetBlueprint<BlueprintQuestObjective>(objectiveId);
+            var objRef = objective?.ToReference<BlueprintQuestObjectiveReference>();
+
+            if (null == objRef) return null;
+
+            return new()
+            {
+                m_Objective = objRef,
+                Status = SummonPoolCountTrigger.ObjectiveStatus.Complete
+            };
+        }
+
 
         public static LockFlag Action_LockFlag(string flagId)
         {
@@ -90,5 +117,7 @@ namespace SkipPuzzle
                 && al.Actions.Length >= num;
         }
         public static bool HasEnoughActions(ActionsHolder ah, int num = 1) { return (null != ah) && HasEnoughActions(ah.Actions, num); }
+
+        public static void Clear(ref ActionList al) { al.Actions = []; }
     }
 }
