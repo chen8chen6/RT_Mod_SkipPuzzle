@@ -3,7 +3,9 @@ using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.Blueprints.Quests;
 using Kingmaker.Designers.EventConditionActionSystem.Actions;
+using Kingmaker.Designers.EventConditionActionSystem.Conditions;
 using Kingmaker.Designers.Quests.Common;
+using Kingmaker.DialogSystem.Blueprints;
 using Kingmaker.ElementsSystem;
 
 namespace SkipPuzzle
@@ -94,7 +96,7 @@ namespace SkipPuzzle
 
         public static void SetCheckerAlwaysReturnTrue(ConditionsChecker checker)
         {
-            if (null != checker) 
+            if (null != checker)
                 checker.Conditions = null;
         }
 
@@ -104,11 +106,30 @@ namespace SkipPuzzle
                 SetCheckerAlwaysReturnTrue(checker.ConditionsChecker);
         }
 
-        public static void SetCheckerAlwaysReturnTrue(BlueprintEtude checker)
+        public static void SetCheckerAlwaysReturnFalse(ConditionsChecker checker)
         {
             if (null != checker)
-                SetCheckerAlwaysReturnTrue(checker.ActivationCondition);
+                checker.Conditions = [new False()];
         }
+
+        public static bool HideAnswers(string ansListId, int[] indice)
+        {
+            var ansList = ResourcesLibrary.TryGetBlueprint<BlueprintAnswersList>(ansListId);
+            if (null == ansList || null == ansList.Answers || 0 == ansList.Answers.Count)
+                return false;
+
+            foreach (var idx in indice)
+            {
+                if (idx >= ansList.Answers.Count) return false;
+
+                var ans = ansList.Answers[idx]?.Get() as BlueprintAnswer;
+                if (null == ans) return false;
+
+                BPHelper.SetCheckerAlwaysReturnFalse(ans.ShowConditions);
+            }
+            return true;
+        }
+
 
         public static bool HasEnoughActions(ActionList al, int num = 1)
         {
