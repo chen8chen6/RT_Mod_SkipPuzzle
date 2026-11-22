@@ -1,5 +1,6 @@
 ﻿using HarmonyLib;
 using Kingmaker.Blueprints.JsonSystem;
+using SkipPuzzle.MainCampaign;
 
 namespace SkipPuzzle
 {
@@ -18,7 +19,7 @@ namespace SkipPuzzle
             {
                 //Main Campaign
                 //Ch1: Before escaping from Rykad
-                new DLC1_Void_Shadows.VoidShipShrine(),     //虚空舰教堂
+                new DLC1_VoidShadows.VoidShipShrine(),     //虚空舰教堂
                 new MainCampaign.EuracV(),                  //导航者星站
                 new MainCampaign.RykadMinoris(),            //小莱卡德
                 new MainCampaign.ElectrondynamicCenobium(), //电驱修会
@@ -26,6 +27,8 @@ namespace SkipPuzzle
                 //Ch2: 
                 new MainCampaign.Footfall(),                //落脚港
                 new Galaxy.Aviorus_DriftingVoidShip(),      //艾维罗斯 - 漂流的虚空舰
+                new DLC1_VoidShadows.OfficerDeck(),         //军官甲板
+                new MainCampaign.Dargonus(),                //达戈努斯
 
             };
 

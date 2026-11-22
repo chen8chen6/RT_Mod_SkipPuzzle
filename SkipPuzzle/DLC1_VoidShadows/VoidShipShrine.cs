@@ -7,7 +7,7 @@ using Kingmaker.Designers.EventConditionActionSystem.Conditions;
 using Kingmaker.DialogSystem.Blueprints;
 using Kingmaker.ElementsSystem;
 
-namespace SkipPuzzle.DLC1_Void_Shadows
+namespace SkipPuzzle.DLC1_VoidShadows
 {
     internal class VoidShipShrine : PuzzleHelper
     {
