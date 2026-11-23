@@ -29,6 +29,7 @@ namespace SkipPuzzle
                 new Galaxy.Aviorus_DriftingVoidShip(),      //艾维罗斯 - 漂流的虚空舰
                 new DLC1_VoidShadows.OfficerDeck(),         //军官甲板
                 new MainCampaign.Dargonus(),                //达戈努斯
+                new DLC1_VoidShadows.AstropathicChapel(),   //星语者礼拜堂
 
             };
 
