@@ -30,6 +30,7 @@ namespace SkipPuzzle
                 new DLC1_VoidShadows.OfficerDeck(),         //军官甲板
                 new MainCampaign.Dargonus(),                //达戈努斯
                 new DLC1_VoidShadows.AstropathicChapel(),   //星语者礼拜堂
+                new Galaxy.LatotiansPassage_UnidentifiedRuins(),    //拉托什通道 - 无名废墟
 
             };
 
