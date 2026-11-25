@@ -24,7 +24,7 @@ namespace SkipPuzzle
                 new MainCampaign.RykadMinoris(),            //小莱卡德
                 new MainCampaign.ElectrondynamicCenobium(), //电驱修会
 
-                //Ch2: 
+                //Ch2: Before Commorragh
                 new MainCampaign.Footfall(),                //落脚港
                 new Galaxy.Aviorus_DriftingVoidShip(),      //艾维罗斯 - 漂流的虚空舰
                 new DLC1_VoidShadows.OfficerDeck(),         //军官甲板
@@ -32,6 +32,8 @@ namespace SkipPuzzle
                 new DLC1_VoidShadows.AstropathicChapel(),   //星语者礼拜堂
                 new Galaxy.LatotiansPassage_UnidentifiedRuins(),    //拉托什通道 - 无名废墟
 
+                //Ch3: Commorragh
+                new MainCampaign.AnatomicalOpera(),         //解剖歌剧院
             };
 
             foreach (PuzzleHelper helper in helpers)
