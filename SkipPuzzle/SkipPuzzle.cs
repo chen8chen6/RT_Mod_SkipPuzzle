@@ -37,6 +37,7 @@ namespace SkipPuzzle
 
                 //Ch4:
                 new DLC3_TheInfiniteMuseion.LostTomb(),     //失落古墓
+                new DLC3_TheInfiniteMuseion.Museion(),      //陈列馆(扎尔科夫)
             };
 
             foreach (PuzzleHelper helper in helpers)
