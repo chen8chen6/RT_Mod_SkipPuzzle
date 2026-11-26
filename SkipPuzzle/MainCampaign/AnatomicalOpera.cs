@@ -8,8 +8,6 @@ namespace SkipPuzzle.MainCampaign
     {
         protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
         {
-
-
             //The default value for ABC is 101, we only need to press btn_ca once to pull down all cage bridge
             var btn_ca = ResourcesLibrary.TryGetBlueprint<ActionsHolder>(AssetID.ActionsHolder.BTN_CA);
             if (null == btn_ca) return false;

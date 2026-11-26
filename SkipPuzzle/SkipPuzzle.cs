@@ -19,7 +19,7 @@ namespace SkipPuzzle
             {
                 //Main Campaign
                 //Ch1: Before escaping from Rykad
-                new DLC1_VoidShadows.VoidShipShrine(),     //虚空舰教堂
+                new DLC1_VoidShadows.VoidShipShrine(),      //虚空舰教堂
                 new MainCampaign.EuracV(),                  //导航者星站
                 new MainCampaign.RykadMinoris(),            //小莱卡德
                 new MainCampaign.ElectrondynamicCenobium(), //电驱修会
@@ -34,6 +34,9 @@ namespace SkipPuzzle
 
                 //Ch3: Commorragh
                 new MainCampaign.AnatomicalOpera(),         //解剖歌剧院
+
+                //Ch4:
+                new DLC3_TheInfiniteMuseion.LostTomb(),     //失落古墓
             };
 
             foreach (PuzzleHelper helper in helpers)
