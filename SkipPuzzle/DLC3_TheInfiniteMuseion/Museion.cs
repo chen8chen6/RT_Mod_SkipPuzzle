@@ -60,7 +60,7 @@ namespace SkipPuzzle.DLC3_TheInfiniteMuseion
 
         private bool SkipKriegPuzzle(ref BlueprintsCache __instance)
         {
-            var checker = BPHelper.GetChecker(AssetID.ActionHolder.KRIEG_CHECKER, 0, ref __instance);
+            var checker = BPHelper.GetChecker(AssetID.ActionsHolder.KRIEG_CHECKER, 0, ref __instance);
             BPHelper.SetCheckerAlwaysReturnTrue(checker);
 
             return (null != checker);
@@ -80,7 +80,7 @@ namespace SkipPuzzle.DLC3_TheInfiniteMuseion
                 public const string HARD_LIGHT_CONSOLE = "4f38a65634014da08a3279f9e6948643";
             }
 
-            public class ActionHolder
+            public class ActionsHolder
             {
                 public const string KRIEG_CHECKER = "928544b3c6d1462a939acc67432a7767";     //Exhibition_Puzzle_Check_Actions
             }
