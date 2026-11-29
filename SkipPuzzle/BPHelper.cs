@@ -1,5 +1,7 @@
 using Kingmaker.AreaLogic.Etudes;
 using Kingmaker.Blueprints;
+using Kingmaker.Blueprints.Area;
+using Kingmaker.Blueprints.Items;
 using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.Blueprints.Quests;
 using Kingmaker.Designers.EventConditionActionSystem.Actions;
@@ -85,13 +87,29 @@ namespace SkipPuzzle
             };
         }
 
-
         public static LockFlag Action_LockFlag(string flagId)
         {
             var flag = ResourcesLibrary.TryGetBlueprint<BlueprintUnlockableFlag>(flagId);
             if (null == flag) return null;
 
             return new LockFlag() { m_Flag = flag.ToReference<BlueprintUnlockableFlagReference>() };
+        }
+
+        public static TeleportParty Action_TeleportParty(string areaID)
+        {
+            var entry = ResourcesLibrary.TryGetBlueprint<BlueprintAreaEnterPoint>(areaID);
+            if (null == entry) return null;
+
+            return new TeleportParty() { m_exitPositon = entry.ToReference<BlueprintAreaEnterPointReference>() };
+        }
+
+        public static AddItemToPlayer Action_AddItemToPlayer(string itemID, int quantity = 1)
+        {
+
+            var item = ResourcesLibrary.TryGetBlueprint<BlueprintItem>(itemID);
+            if (null == item) return null;
+
+            return new AddItemToPlayer() { m_ItemToGive = item.ToReference<BlueprintItemReference>(), Quantity = quantity };
         }
 
         public static void SetCheckerAlwaysReturnTrue(ConditionsChecker checker)

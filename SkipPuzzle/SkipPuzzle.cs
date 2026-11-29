@@ -1,11 +1,10 @@
 ﻿using HarmonyLib;
 using Kingmaker.Blueprints.JsonSystem;
-using SkipPuzzle.MainCampaign;
 
 namespace SkipPuzzle
 {
     [HarmonyPatch(typeof(BlueprintsCache))]
-    static class BlueprintsCache_Patches
+    internal static class BlueprintsCache_Patches
     {
         public static bool loaded = false;
 
@@ -39,6 +38,7 @@ namespace SkipPuzzle
                 new DLC3_TheInfiniteMuseion.LostTomb(),     //失落古墓
                 new DLC3_TheInfiniteMuseion.Museion(),      //陈列馆(扎尔科夫)
                 new DLC3_TheInfiniteMuseion.Tirkuaz4(),     //提库阿兹4号
+                new MainCampaign.QuetzaTemer(),             //格扎尔特默
             };
 
             foreach (PuzzleHelper helper in helpers)
