@@ -40,6 +40,7 @@ namespace SkipPuzzle
                 new DLC3_TheInfiniteMuseion.Tirkuaz4(),     //提库阿兹4号
                 new MainCampaign.QuetzaTemer(),             //格扎尔特默
                 new MainCampaign.EufratesII(),              //欧夫拉茨二号星
+                new MainCampaign.ArkMechanicusHermetico(),  //隐士之舟
             };
 
             foreach (PuzzleHelper helper in helpers)
