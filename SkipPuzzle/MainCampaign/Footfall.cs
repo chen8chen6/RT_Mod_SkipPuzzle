@@ -1,6 +1,7 @@
-﻿using Kingmaker;
+﻿using HarmonyLib;
+using Kingmaker;
+using Kingmaker.AreaLogic.Etudes;
 using Kingmaker.Blueprints;
-using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.Blueprints.Quests;
 using Kingmaker.Designers.EventConditionActionSystem.Conditions;
 using Kingmaker.DialogSystem.Blueprints;
@@ -62,37 +63,10 @@ namespace SkipPuzzle.MainCampaign
              * 6. 去拿奖励, ArcheologyFinal_Action会将任务设为完成
              * 7. 回去找历史学家对话, 通过检测任务(FootfallArcheology_quest)状态解锁对话
              */
-            //Complete relative objectives on dialog ends
-            ActionList completeObjectives = CompleteObjectives();
-            var hintBridge = ResourcesLibrary.TryGetBlueprint<BlueprintCue>(AssetID.BP_Cue.HINT_BRIDGE);
-            var hintChapel = ResourcesLibrary.TryGetBlueprint<BlueprintCue>(AssetID.BP_Cue.HINT_CHAPEL);
-            if (null == completeObjectives
-                || null == hintBridge?.OnStop
-                || null == hintChapel?.OnStop)
-                return false;
 
-            BPHelper.Clear(ref hintBridge.OnStop);
-            hintChapel.OnStop = completeObjectives;
-
-            /* 
-             * 在这里Start FootfallArcheology_ArchStatue00/FootfallArcheology_ArchStatue01的话,
-             * 会因为找不到对应MapObject报错: Fail to evaluate: FootfallArcheology_ArchStatue01.MapObjectFromScene#519c (451aa26a397d48baad161d4e5b31e934)
-             * 因此还是需要移动到对应地图与沉思者交互后继续流程
-             */
-
-            //Show founder log on quest started/completed
-            var cogAns = ResourcesLibrary.TryGetBlueprint<BlueprintAnswer>(AssetID.BP_Ans.FOUNDER_COGITATOR);
-            var archStatue = ResourcesLibrary.TryGetBlueprint<BlueprintQuestObjective>(AssetID.BP_Objective.ARCH_03_STATUE)
-                ?.ToReference<BlueprintQuestObjectiveReference>();
-            if (null == cogAns || null == archStatue)
-                return false;
-
-            var isStarted = new ObjectiveStatus() { m_QuestObjective = archStatue, State = QuestObjectiveState.Started };
-            var isCompleted = new ObjectiveStatus() { m_QuestObjective = archStatue, State = QuestObjectiveState.Completed };
-            var checker = new ConditionsChecker() { Conditions = new[] { isStarted, isCompleted }, Operation = Operation.Or };
-            cogAns.ShowConditions = checker;
-
-            return true;
+            return SolvePuzzleOnTalkEnd()
+                && SetFounderLogAccessable()
+                && PreventDoubleRewarded();
         }
 
         private static readonly string[] QUEST_OBJECTIVES =
@@ -103,8 +77,28 @@ namespace SkipPuzzle.MainCampaign
             AssetID.BP_Objective.ARCH_03_STATUE,
         };
 
+        private static bool SolvePuzzleOnTalkEnd()
+        {
+            //Complete relative objectives on dialog ends
+            ActionList completeObjectives = CompleteObjectives();
+            ActionList getRewards = GetRewards();
+            var hintBridge = ResourcesLibrary.TryGetBlueprint<BlueprintCue>(AssetID.BP_Cue.HINT_BRIDGE);
+            var hintChapel = ResourcesLibrary.TryGetBlueprint<BlueprintCue>(AssetID.BP_Cue.HINT_CHAPEL);
+            if (null == completeObjectives
+                || null == getRewards
+                || null == hintBridge?.OnStop
+                || null == hintChapel?.OnStop)
+                return false;
+
+            ActionList solvePuzzle = new ActionList { Actions = completeObjectives.Actions.AddRangeToArray(getRewards.Actions) };
+            BPHelper.Clear(ref hintBridge.OnStop);
+            hintChapel.OnStop = solvePuzzle;
+            return true;
+        }
+
         private static ActionList CompleteObjectives()
         {
+            //Complete Objectives
             ActionList completeObjectives = new() { Actions = new GameAction[QUEST_OBJECTIVES.Length * 2] };
             for (int i = 0; i < QUEST_OBJECTIVES.Length; ++i)
             {
@@ -118,6 +112,44 @@ namespace SkipPuzzle.MainCampaign
             }
 
             return completeObjectives;
+        }
+
+        private static ActionList GetRewards()
+        {
+            //Add rewards
+            var addItem1 = BPHelper.Action_AddItemToPlayer(AssetID.Item.RIGHTEOUS_FURY_CAPE);
+            var addItem2 = BPHelper.Action_AddItemToPlayer(AssetID.Item.FOCUS_INCENSE);
+            if (null == addItem1 || null == addItem2)
+                return null;
+
+            return new ActionList { Actions = [addItem1, addItem2] };
+        }
+
+        private static bool SetFounderLogAccessable()
+        {
+            //Show founder log on quest started/completed
+            var cogAns = ResourcesLibrary.TryGetBlueprint<BlueprintAnswer>(AssetID.BP_Ans.FOUNDER_COGITATOR);
+            var archStatue = ResourcesLibrary.TryGetBlueprint<BlueprintQuestObjective>(AssetID.BP_Objective.ARCH_03_STATUE)
+                ?.ToReference<BlueprintQuestObjectiveReference>();
+            if (null == cogAns || null == archStatue)
+                return false;
+
+            var isStarted = new ObjectiveStatus() { m_QuestObjective = archStatue, State = QuestObjectiveState.Started };
+            var isCompleted = new ObjectiveStatus() { m_QuestObjective = archStatue, State = QuestObjectiveState.Completed };
+            var checker = new ConditionsChecker() { Conditions = [isStarted, isCompleted], Operation = Operation.Or };
+            cogAns.ShowConditions = checker;
+            return true;
+        }
+
+        private static bool PreventDoubleRewarded()
+        {
+            //Hide original reward to prevent being double rewarded
+            var revealReward = ResourcesLibrary.TryGetBlueprint<BlueprintEtude>(AssetID.Etude.REVEAL_REWARD);
+            if (null == revealReward)
+                return false;
+
+            revealReward.Components = [];
+            return true;
         }
 
         private class AssetID
@@ -137,7 +169,11 @@ namespace SkipPuzzle.MainCampaign
                 public const string C_PRESSED = "3e92c5a233f64093b6acce43777e80ef";     //Footfall_Dock_Door_C
                 public const string D_PRESSED = "5e013b359bd6486bad8ee5bddad9c687";     //Footfall_Dock_Door_D
                 public const string WRONG_SEQUENCE = "0c31c3fd79664d178e6d217d4176f3fb";//Footfall_Dock_Door_False
+            }
 
+            public class Etude
+            {
+                public const string REVEAL_REWARD = "451aa26a397d48baad161d4e5b31e934"; //FootfallArcheology_ArchStatue01
             }
 
             public class BP_Cue
@@ -158,6 +194,13 @@ namespace SkipPuzzle.MainCampaign
                 public const string ARCH_01_WINDOW  = "a5d7debc944043709dfc6e730a9f0bf9";   //01_ArchWindow [FootfallArcheology_quest]
                 public const string ARCH_02_TUNNEL  = "a2f1c743694c420e8db288f7fb122dc5";   //02_ArchTunnel [FootfallArcheology_quest]
                 public const string ARCH_03_STATUE  = "d69ae46c6738402ebbb7f119ca368d72";   //03_ArchStatue [FootfallArcheology_quest]
+            }
+
+            public class Item
+            {
+                public const string RIGHTEOUS_FURY_CAPE = "f77bfa73e8fe467e8b60eeac96adfa07";   //RighteousFuryCape_Item
+                public const string FOCUS_INCENSE       = "dbc2d63f9ce94b939835924db4b00c0b";   //FocusIncense_Item
+
             }
         }
     }
