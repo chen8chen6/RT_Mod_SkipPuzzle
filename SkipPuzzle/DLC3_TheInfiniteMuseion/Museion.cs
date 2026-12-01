@@ -39,17 +39,12 @@ namespace SkipPuzzle.DLC3_TheInfiniteMuseion
                 var etude = ResourcesLibrary.TryGetBlueprint<BlueprintEtude>(etudeID);
                 if (null == etude
                     || null == etude.ComponentsArray
-                    || etude.ComponentsArray.Length < 2)
+                    || etude.ComponentsArray.Length < 2
+                    || etude.ComponentsArray[0] is not EtudePlayTrigger succTrig
+                    || etude.ComponentsArray[1] is not EtudePlayTrigger failTrig)
                     break;
 
-                //Set succTrig
-                if (etude.ComponentsArray[0] is not EtudePlayTrigger succTrig)
-                    break;
                 BPHelper.SetCheckerAlwaysReturnTrue(succTrig.Conditions);
-
-                //Set failTrig
-                if (etude.ComponentsArray[1] is not EtudePlayTrigger failTrig)
-                    break;
                 BPHelper.SetCheckerAlwaysReturnFalse(failTrig.Conditions);
 
                 isSucc = true;
@@ -58,12 +53,12 @@ namespace SkipPuzzle.DLC3_TheInfiniteMuseion
             return isSucc;
         }
 
-        private bool SkipKriegPuzzle(ref BlueprintsCache __instance)
+        private static bool SkipKriegPuzzle(ref BlueprintsCache __instance)
         {
             var checker = BPHelper.GetChecker(AssetID.ActionsHolder.KRIEG_CHECKER, 0, ref __instance);
             BPHelper.SetCheckerAlwaysReturnTrue(checker);
 
-            return (null != checker);
+            return null != checker;
         }
 
         private class AssetID

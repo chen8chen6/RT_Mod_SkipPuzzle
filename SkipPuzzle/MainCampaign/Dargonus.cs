@@ -6,13 +6,9 @@ namespace SkipPuzzle.MainCampaign
     {
         protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
         {
-            int[] wrongWine = [0, 1];
-            int[] wrongBook = [1, 2, 3, 4];
-            int[] wrongMusic = [1, 2];
-
-            return BPHelper.HideAnswers(AssetID.BP_ANSWER_LIST.WINE_LIST, wrongWine)
-                && BPHelper.HideAnswers(AssetID.BP_ANSWER_LIST.BOOK_LIST, wrongBook)
-                && BPHelper.HideAnswers(AssetID.BP_ANSWER_LIST.MUSIC_LIST, wrongMusic);
+            return BPHelper.HideAnswers(AssetID.BP_ANSWER_LIST.WINE_LIST, [0, 1])
+                && BPHelper.HideAnswers(AssetID.BP_ANSWER_LIST.BOOK_LIST, [1, 2, 3, 4])
+                && BPHelper.HideAnswers(AssetID.BP_ANSWER_LIST.MUSIC_LIST, [1, 2]);
         }
 
         private class AssetID

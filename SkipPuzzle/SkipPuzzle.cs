@@ -34,7 +34,7 @@ namespace SkipPuzzle
                 //Ch3: Commorragh
                 new MainCampaign.AnatomicalOpera(),         //解剖歌剧院
 
-                //Ch4:
+                //Ch4: Before Dimenisonal Gate
                 new DLC3_TheInfiniteMuseion.LostTomb(),     //失落古墓
                 new DLC3_TheInfiniteMuseion.Museion(),      //陈列馆(扎尔科夫)
                 new DLC3_TheInfiniteMuseion.Tirkuaz4(),     //提库阿兹4号
