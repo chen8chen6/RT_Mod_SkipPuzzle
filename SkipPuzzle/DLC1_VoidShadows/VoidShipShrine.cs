@@ -9,13 +9,13 @@ namespace SkipPuzzle.DLC1_VoidShadows
 {
     internal class VoidShipShrine : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
-            return SkipFuriaPuzzle(ref __instance)
+            return SkipFuriaPuzzle()
                 & SkipReliquaryRiddle();
         }
 
-        private static bool SkipFuriaPuzzle(ref BlueprintsCache __instance)
+        private static bool SkipFuriaPuzzle()
         {
             string[] allPlates =
             {
@@ -26,7 +26,7 @@ namespace SkipPuzzle.DLC1_VoidShadows
             bool isSucc = false;
             do
             {
-                ActionsHolder button = (ActionsHolder)__instance.Load(AssetID.ActionsHolder.ACTIVE_BTN);
+                ActionsHolder button = ResourcesLibrary.TryGetBlueprint<ActionsHolder>(AssetID.ActionsHolder.ACTIVE_BTN);
                 var lastPlate = ResourcesLibrary.TryGetBlueprint<BlueprintScriptZone>(AssetID.BP_ScriptZone.PLATE_A);
                 if (null == button
                     || !BPHelper.HasEnoughActions(button)
@@ -41,7 +41,7 @@ namespace SkipPuzzle.DLC1_VoidShadows
                 var solvePuzzle = new ActionList()
                     { Actions = introPuzzle.AddRangeToArray(checker.IfTrue.Actions) };
 
-                if (!BPHelper.SetActions(AssetID.ActionsHolder.ACTIVE_BTN, solvePuzzle, ref __instance))
+                if (!BPHelper.SetActions(AssetID.ActionsHolder.ACTIVE_BTN, solvePuzzle))
                     break;
 
                 //Clear FURIA's EnterActions

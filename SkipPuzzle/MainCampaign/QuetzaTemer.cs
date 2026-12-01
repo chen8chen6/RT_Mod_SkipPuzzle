@@ -1,6 +1,5 @@
 ﻿using HarmonyLib;
 using Kingmaker.Blueprints;
-using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.Designers.EventConditionActionSystem.Actions;
 using Kingmaker.DialogSystem.Blueprints;
 using Kingmaker.ElementsSystem;
@@ -9,13 +8,13 @@ namespace SkipPuzzle.MainCampaign
 {
     internal class QuetzaTemer : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
-            return MeetWinterscale(ref __instance)
-                && TravelToVallige(ref __instance);
+            return MeetWinterscale()
+                && TravelToVallige();
         }
 
-        private static bool MeetWinterscale(ref BlueprintsCache __instance)
+        private static bool MeetWinterscale()
         {
             var talkEnd = ResourcesLibrary.TryGetBlueprint<BlueprintCue>(AssetID.BP_Cue.FLAGSHIP_TALK_END);
             var tp = BPHelper.Action_TeleportParty(AssetID.BP_AreaEnterPoint.MEETING_EAST);
@@ -40,7 +39,7 @@ namespace SkipPuzzle.MainCampaign
             return bringYrliet.OnStop.Actions[2] as Conditional;
         }
 
-        private static bool TravelToVallige(ref BlueprintsCache __instance)
+        private static bool TravelToVallige()
         {
             GameAction[] travelThroughForest = new GameAction[]
             {
@@ -65,7 +64,6 @@ namespace SkipPuzzle.MainCampaign
             cue.OnStop.Actions = cue.OnStop.Actions.AddRangeToArray(travelThroughForest);
             return true;
         }
-
 
         private class AssetID
         {

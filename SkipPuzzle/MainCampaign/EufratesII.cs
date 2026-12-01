@@ -7,7 +7,7 @@ namespace SkipPuzzle.MainCampaign
 {
     internal class EufratesII : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
             const string WARP_LABYRINTH_ENTRY = "840c88f799274ddaaf64eb80253375e6";   //LavaPartWarpPondLabyrinth
             var entry = ResourcesLibrary.TryGetBlueprint<BlueprintScriptZone>(WARP_LABYRINTH_ENTRY);

@@ -9,15 +9,15 @@ namespace SkipPuzzle.Galaxy
 {
     internal class LatotiansPassage_UnidentifiedRuins : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
             bool isSucc = false;
 
             do
             {
                 //Get checkers
-                var checkerPentagram = BPHelper.GetChecker(AssetID.ActionsHolder.CHECK_PAINTING, 0, ref __instance);
-                var checkerXenosChest = BPHelper.GetChecker(AssetID.ActionsHolder.CHECK_XENOS_CHEST, 0, ref __instance);
+                var checkerPentagram = BPHelper.GetChecker(AssetID.ActionsHolder.CHECK_PAINTING, 0);
+                var checkerXenosChest = BPHelper.GetChecker(AssetID.ActionsHolder.CHECK_XENOS_CHEST, 0);
                 if (null == checkerPentagram
                     || !BPHelper.HasEnoughActions(checkerPentagram.IfTrue)
                     || !BPHelper.HasEnoughActions(checkerPentagram.IfFalse)

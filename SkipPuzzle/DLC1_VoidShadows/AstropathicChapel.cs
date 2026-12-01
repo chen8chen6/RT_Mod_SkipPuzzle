@@ -8,7 +8,7 @@ namespace SkipPuzzle.DLC1_VoidShadows
 {
     internal class AstropathicChapel : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
             const string TO_FIND_ADELINE    = "57b8c891a94042bd869108c77dea563c";   //BlueprintCue: RT choose to find Adeline
             const string LAST_SPECTRE       = "592c403bbaab4095a56522bb5894f000";   //ActionsHolder: Sevitsia_True_Choice_CheckPassedActions

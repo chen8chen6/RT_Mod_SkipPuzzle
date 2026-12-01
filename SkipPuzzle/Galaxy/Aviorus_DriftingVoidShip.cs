@@ -9,17 +9,17 @@ namespace SkipPuzzle.Galaxy
     internal class Aviorus_DriftingVoidShip : PuzzleHelper
     {
         //Velve Puzzle
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
-            ActionList setPressure = SetPressure(ref __instance);
-            ActionList removeGas = RemoveGas(ref __instance);
+            ActionList setPressure = SetPressure();
+            ActionList removeGas = RemoveGas();
 
             if (null == setPressure || null == removeGas)
                 return false;
 
             //Solve puzzle on any of valves interacted
             ActionList solvePuzzle = new() { Actions = setPressure.Actions.AddRangeToArray(removeGas.Actions) };
-            return BPHelper.SetActions(VALVES, solvePuzzle, ref __instance);
+            return BPHelper.SetActions(VALVES, solvePuzzle);
         }
 
         private static readonly string[] VALVES =
@@ -31,12 +31,12 @@ namespace SkipPuzzle.Galaxy
             AssetID.ActionsHolder.PRESSURE_ADD_7,
         };
 
-        private static ActionList SetPressure(ref BlueprintsCache __instance)
+        private static ActionList SetPressure()
         {
             ActionList setPressure = null;
             do
             {
-                var checker = BPHelper.GetChecker(AssetID.ActionsHolder.PRESSURE_ADD_1, 0, ref __instance);
+                var checker = BPHelper.GetChecker(AssetID.ActionsHolder.PRESSURE_ADD_1, 0);
                 if (!BPHelper.HasEnoughActions(checker?.IfTrue))
                     break;
 
@@ -51,12 +51,12 @@ namespace SkipPuzzle.Galaxy
             return setPressure;
         }
 
-        private static ActionList RemoveGas(ref BlueprintsCache __instance)
+        private static ActionList RemoveGas()
         {
             ActionList removeGas = null;
             do
             {
-                var checkIsZero = BPHelper.GetChecker(AssetID.ActionsHolder.GAS_CONTROL, 0, ref __instance);
+                var checkIsZero = BPHelper.GetChecker(AssetID.ActionsHolder.GAS_CONTROL, 0);
                 if (!BPHelper.HasEnoughActions(checkIsZero?.IfFalse))
                     break;
 

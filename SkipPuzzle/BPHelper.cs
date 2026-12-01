@@ -1,4 +1,3 @@
-using Kingmaker.AreaLogic.Etudes;
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Area;
 using Kingmaker.Blueprints.Items;
@@ -14,9 +13,9 @@ namespace SkipPuzzle
 {
     internal class BPHelper
     {
-        public static bool SetActions(string guid, ActionList actions, ref BlueprintsCache __instance)
+        public static bool SetActions(string guid, ActionList actions)
         {
-            ActionsHolder ah = (ActionsHolder)__instance.Load(guid);
+            ActionsHolder ah = ResourcesLibrary.TryGetBlueprint<ActionsHolder>(guid);
             if (null == ah)
                 return false;
 
@@ -24,12 +23,12 @@ namespace SkipPuzzle
             return true;
         }
 
-        public static bool SetActions(string[] guidList, ActionList actions, ref BlueprintsCache __instance)
+        public static bool SetActions(string[] guidList, ActionList actions)
         {
             int cnt = 0;
             foreach (var guid in guidList)
             {
-                if (SetActions(guid, actions, ref __instance))
+                if (SetActions(guid, actions))
                     ++cnt;
                 else
                     break;
@@ -37,14 +36,14 @@ namespace SkipPuzzle
             return cnt == guidList.Length;
         }
 
-        public static Conditional GetChecker(string guid, int idx, ref BlueprintsCache __instance)
+        public static Conditional GetChecker(string guid, int idx)
         {
-            return GetAction(guid, idx, ref __instance) as Conditional;
+            return GetAction(guid, idx) as Conditional;
         }
 
-        public static GameAction GetAction(string guid, int idx, ref BlueprintsCache __instance)
+        public static GameAction GetAction(string guid, int idx)
         {
-            var ah = (ActionsHolder)__instance.Load(guid);
+            var ah = ResourcesLibrary.TryGetBlueprint<ActionsHolder>(guid);
             if (!HasEnoughActions(ah, idx + 1))
                 return null;
 

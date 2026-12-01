@@ -10,10 +10,10 @@ namespace SkipPuzzle.MainCampaign
 {
     internal class Footfall : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
-            return SkipContainerPassword(ref __instance)
-                && SkipBuilderPuzzle(ref __instance);
+            return SkipContainerPassword()
+                && SkipBuilderPuzzle();
         }
 
         private static readonly string[] ALL_BUTTONS =
@@ -25,7 +25,7 @@ namespace SkipPuzzle.MainCampaign
         };
 
         //港口的集装箱
-        private static bool SkipContainerPassword(ref BlueprintsCache __instance)
+        private static bool SkipContainerPassword()
         {
             ActionList solvePuzzle = new ActionList()
             {
@@ -46,11 +46,11 @@ namespace SkipPuzzle.MainCampaign
             }
 
             //Solve puzzle on any button pressed
-            return BPHelper.SetActions(ALL_BUTTONS, solvePuzzle, ref __instance);
+            return BPHelper.SetActions(ALL_BUTTONS, solvePuzzle);
         }
 
         //创始人的礼物
-        private static bool SkipBuilderPuzzle(ref BlueprintsCache __instance)
+        private static bool SkipBuilderPuzzle()
         {
             /*
              * 原流程为:

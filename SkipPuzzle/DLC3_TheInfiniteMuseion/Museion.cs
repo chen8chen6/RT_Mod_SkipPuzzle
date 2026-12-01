@@ -7,10 +7,10 @@ namespace SkipPuzzle.DLC3_TheInfiniteMuseion
 {
     internal class Museion : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
             return SkipDeathWatchPuzzle()
-                && SkipKriegPuzzle(ref __instance);
+                && SkipKriegPuzzle();
         }
 
         //HardLight lab
@@ -53,9 +53,9 @@ namespace SkipPuzzle.DLC3_TheInfiniteMuseion
             return isSucc;
         }
 
-        private static bool SkipKriegPuzzle(ref BlueprintsCache __instance)
+        private static bool SkipKriegPuzzle()
         {
-            var checker = BPHelper.GetChecker(AssetID.ActionsHolder.KRIEG_CHECKER, 0, ref __instance);
+            var checker = BPHelper.GetChecker(AssetID.ActionsHolder.KRIEG_CHECKER, 0);
             BPHelper.SetCheckerAlwaysReturnTrue(checker);
 
             return null != checker;

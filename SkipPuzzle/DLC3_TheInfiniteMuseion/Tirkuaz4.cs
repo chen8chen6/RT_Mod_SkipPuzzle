@@ -5,15 +5,15 @@ namespace SkipPuzzle.DLC3_TheInfiniteMuseion
 {
     internal class Tirkuaz4 : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
             ActionList solvePuzzle = new()
                 { Actions = [BPHelper.Action_UnlockFlag(AssetID.Flag.PRESSURE, 9)] };
 
             return (null != solvePuzzle.Actions[0])
-                && BPHelper.SetActions(AssetID.ActionsHolder.VALVE_1, solvePuzzle, ref __instance)
-                && BPHelper.SetActions(AssetID.ActionsHolder.VALVE_2, solvePuzzle, ref __instance)
-                && BPHelper.SetActions(AssetID.ActionsHolder.VALVE_3, solvePuzzle, ref __instance);
+                && BPHelper.SetActions(AssetID.ActionsHolder.VALVE_1, solvePuzzle)
+                && BPHelper.SetActions(AssetID.ActionsHolder.VALVE_2, solvePuzzle)
+                && BPHelper.SetActions(AssetID.ActionsHolder.VALVE_3, solvePuzzle);
         }
 
         private class AssetID

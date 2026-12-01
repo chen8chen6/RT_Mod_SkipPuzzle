@@ -44,14 +44,14 @@ namespace SkipPuzzle
             };
 
             foreach (PuzzleHelper helper in helpers)
-                helper.SkipPuzzle(ref __instance);
+                helper.SkipPuzzle();
 
         }
     }
 
     internal abstract class PuzzleHelper
     {
-        public void SkipPuzzle(ref BlueprintsCache __instance)
+        public void SkipPuzzle()
         {
             string name = this.GetType().Name;
             string paddedName = name.PadRight(32);
@@ -63,7 +63,7 @@ namespace SkipPuzzle
             bool isSucc = false;
             try
             {
-                isSucc = SkipPuzzle_impl(ref __instance);
+                isSucc = SkipPuzzle_impl();
             }
             catch (Exception e)
             {
@@ -76,6 +76,6 @@ namespace SkipPuzzle
                 Logger.Error($"SkipPuzzle: {paddedName} - Failed");
         }
 
-        protected abstract bool SkipPuzzle_impl(ref BlueprintsCache __instance);
+        protected abstract bool SkipPuzzle_impl();
     }
 }

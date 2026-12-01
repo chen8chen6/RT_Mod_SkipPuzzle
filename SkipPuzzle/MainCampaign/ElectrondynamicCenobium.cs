@@ -5,7 +5,7 @@ namespace SkipPuzzle.MainCampaign
     internal class ElectrondynamicCenobium : PuzzleHelper
     {
         //First Galvanic Hymm
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
             return BPHelper.HideAnswers(AssetID.BP_AnswerList.Q1, [1, 3, 4, 5])
                 && BPHelper.HideAnswers(AssetID.BP_AnswerList.Q2, [0, 1, 2, 3])

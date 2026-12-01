@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 using Kingmaker.AreaLogic.Cutscenes;
-using Kingmaker.Blueprints.JsonSystem;
+using Kingmaker.Blueprints;
 using Kingmaker.Designers.EventConditionActionSystem.Actions;
 using Kingmaker.ElementsSystem;
 
@@ -8,7 +8,7 @@ namespace SkipPuzzle.MainCampaign
 {
     internal class EuracV : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
             bool isSucc = false;
 
@@ -16,21 +16,20 @@ namespace SkipPuzzle.MainCampaign
             {
                 //Overrided ActionList
                 ActionList solvePuzzle = ActionSolvePuzzle(
-                    ActShowMutantLoot(ref __instance),
-                    ActShowWiredLoot(ref __instance),
-                    ActHideAllDevices(ref __instance),
-                    ref __instance);
+                    ActShowMutantLoot(),
+                    ActShowWiredLoot(),
+                    ActHideAllDevices());
                 if (null == solvePuzzle)
                     break;
 
                 //Solve puzzle on any of Reagant Containers or Mixer interacted
-                if (!BPHelper.SetActions(AssetID.ActionsHolder.ADD_REAGANT, solvePuzzle, ref __instance)
-                    || !BPHelper.SetActions(AssetID.ActionsHolder.REMOVE_REAGANT, solvePuzzle, ref __instance)
-                    || !BPHelper.SetActions(AssetID.ActionsHolder.ACTIVE_MIXER, solvePuzzle, ref __instance))
+                if (!BPHelper.SetActions(AssetID.ActionsHolder.ADD_REAGANT, solvePuzzle)
+                    || !BPHelper.SetActions(AssetID.ActionsHolder.REMOVE_REAGANT, solvePuzzle)
+                    || !BPHelper.SetActions(AssetID.ActionsHolder.ACTIVE_MIXER, solvePuzzle))
                     break;
 
                 //Do not show devices on reward taken
-                if (!BPHelper.SetActions(AssetID.ActionsHolder.TAKE_REWARD, new ActionList() { }, ref __instance))
+                if (!BPHelper.SetActions(AssetID.ActionsHolder.TAKE_REWARD, new ActionList() { }))
                     break;
 
                 isSucc = true;
@@ -39,9 +38,9 @@ namespace SkipPuzzle.MainCampaign
             return isSucc;
         }
 
-        private GameAction ActShowMutantLoot(ref BlueprintsCache __instance)
+        private static GameAction ActShowMutantLoot()
         {
-            Conditional checkerMutantLoot = BPHelper.GetChecker(AssetID.ActionsHolder.ACTIVE_MIXER, 0, ref __instance);
+            Conditional checkerMutantLoot = BPHelper.GetChecker(AssetID.ActionsHolder.ACTIVE_MIXER, 0);
             ActionList showMutantLoot = checkerMutantLoot?.IfTrue;
             if (!BPHelper.HasEnoughActions(showMutantLoot))
                 return null;
@@ -49,9 +48,9 @@ namespace SkipPuzzle.MainCampaign
             return showMutantLoot.Actions[0];
         }
 
-        private ActionList ActShowWiredLoot(ref BlueprintsCache __instance)
+        private static ActionList ActShowWiredLoot()
         {
-            Conditional checkerMutantLoot = BPHelper.GetChecker(AssetID.ActionsHolder.ACTIVE_MIXER, 0, ref __instance);
+            Conditional checkerMutantLoot = BPHelper.GetChecker(AssetID.ActionsHolder.ACTIVE_MIXER, 0);
             ActionList? failActions = checkerMutantLoot?.IfFalse;
             if (!BPHelper.HasEnoughActions(failActions))
                 return null;
@@ -60,7 +59,7 @@ namespace SkipPuzzle.MainCampaign
             return checkerWiredLoot?.IfTrue;
         }
 
-        private bool AddActionsOnFinished(ActionList acts, string sceneID, ref BlueprintsCache __instance)
+        private static bool AddActionsOnFinished(ActionList acts, string sceneID)
         {
             bool isSucc = true;
             do
@@ -68,7 +67,7 @@ namespace SkipPuzzle.MainCampaign
                 if (null == acts || !acts.HasActions)
                     break;
 
-                var scene = __instance.Load(sceneID) as Cutscene;
+                var scene = ResourcesLibrary.TryGetBlueprint<Cutscene>(sceneID);
                 ActionList onFinished = scene?.OnFinished;
                 if (null == onFinished)
                     break;
@@ -80,9 +79,9 @@ namespace SkipPuzzle.MainCampaign
             return isSucc;
         }
 
-        private ActionList ActHideAllDevices(ref BlueprintsCache __instance)
+        private static ActionList ActHideAllDevices()
         {
-            Conditional checkMixProcess = BPHelper.GetChecker(AssetID.ActionsHolder.ADD_REAGANT, 1, ref __instance);
+            Conditional checkMixProcess = BPHelper.GetChecker(AssetID.ActionsHolder.ADD_REAGANT, 1);
             var hideAllDevices = checkMixProcess?.IfTrue;
             if (null == hideAllDevices)
                 return null;
@@ -99,11 +98,9 @@ namespace SkipPuzzle.MainCampaign
             return hideAllDevices;
         }
 
-        private ActionList ActionSolvePuzzle(
-            GameAction showMutantLoot,
-            ActionList showWiredLoot,
-            ActionList hideAllDevices,
-            ref BlueprintsCache __instance)
+        private ActionList ActionSolvePuzzle(GameAction showMutantLoot,
+                                             ActionList showWiredLoot,
+                                             ActionList hideAllDevices)
         {
             //check null
             if (null == showMutantLoot
@@ -112,7 +109,7 @@ namespace SkipPuzzle.MainCampaign
                 return null;
 
             //ShowWiredLoot on ShowMutantLoot finished
-            if (!AddActionsOnFinished(showWiredLoot, AssetID.Scene.SHOW_MUTANT_LOOT, ref __instance))
+            if (!AddActionsOnFinished(showWiredLoot, AssetID.Scene.SHOW_MUTANT_LOOT))
                 return null;
 
             //Hide all Devices after ShowWiredLoot End;

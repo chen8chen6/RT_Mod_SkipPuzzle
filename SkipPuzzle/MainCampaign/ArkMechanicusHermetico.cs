@@ -7,7 +7,7 @@ namespace SkipPuzzle.MainCampaign
 {
     internal class ArkMechanicusHermetico : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
             var cue_toObsev = ResourcesLibrary.TryGetBlueprint<BlueprintCue>(AssetID.BP_Cue.TO_OBSERV);
             if (null == cue_toObsev || !BPHelper.HasEnoughActions(cue_toObsev.OnShow, 3))

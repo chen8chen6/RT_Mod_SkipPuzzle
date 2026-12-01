@@ -4,7 +4,7 @@ namespace SkipPuzzle.MainCampaign
 {
     internal class Dargonus : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
             return BPHelper.HideAnswers(AssetID.BP_ANSWER_LIST.WINE_LIST, [0, 1])
                 && BPHelper.HideAnswers(AssetID.BP_ANSWER_LIST.BOOK_LIST, [1, 2, 3, 4])

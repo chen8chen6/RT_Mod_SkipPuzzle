@@ -5,7 +5,7 @@ namespace SkipPuzzle.DLC3_TheInfiniteMuseion
 {
     internal class LostTomb : PuzzleHelper
     {
-        protected override bool SkipPuzzle_impl(ref BlueprintsCache __instance)
+        protected override bool SkipPuzzle_impl()
         {
             ActionList solvePuzzle = new()
             {
@@ -22,7 +22,7 @@ namespace SkipPuzzle.DLC3_TheInfiniteMuseion
             }
 
             //Solve puzzle on console interacted
-            return BPHelper.SetActions(AssetID.ActionsHolder.START_PUZZLE, solvePuzzle, ref __instance);
+            return BPHelper.SetActions(AssetID.ActionsHolder.START_PUZZLE, solvePuzzle);
         }
 
         private class AssetID
