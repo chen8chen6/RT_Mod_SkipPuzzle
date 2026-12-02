@@ -37,6 +37,7 @@ Abelard, skip puzzles for me.
 * 10.Quetza Temer - Forest Maze
     * Teleport party to meet Winterscale after talking with Winterscale's flagship. 
     * Teleport party to village after meeting Winterscale.
+    * During teleport, players get unique items in the forest, and find Winterscale killed his Seneschal.
 
 * 11.Eufrates II - Warp Labyrinth
     * It does NOT show up.
@@ -81,11 +82,9 @@ TBC
 
 Method 1:
 
-1. Press "Win + R" to open CMD.
-2. Copy "%userprofile%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\" inside and press "Enter". It should open a folder where you can find "UnityModManager.dll" file.
-3. Create a new folder named "SkipPuzzle".
-4. Unzip the "SkipPuzzle.zip" into the "SkipPuzzle" folder.
-5. If everything goes right, the "SkipPuzzle.dll" file's location should be "UnityModManager\SkipPuzzle\SkipPuzzle.dll".
+1. Open the zip file, click "Extract to...".
+2. Input "%userprofile%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\SkipPuzzle" for target path. Press "Enter".
+3. If everything goes right, the "SkipPuzzle.dll" file's location should be "UnityModManager\SkipPuzzle\SkipPuzzle.dll
 
 
 -- OR --
@@ -138,7 +137,8 @@ All contributers of ToyBox[https://www.nexusmods.com/warhammer40kroguetrader/mod
 
 * 10.格扎尔特默 - 森林迷宫
     * 在星球轨道上与音阵大师对话后, 直接传送队伍到会合地点.
-    * 与行商浪人会合后, 直接传送队伍到村庄.
+    * 与温特斯凯尔会合后, 直接传送队伍到村庄.
+    * 传送过程中, 玩家会自动获得森林迷宫里的独特道具, 并发现温特斯凯尔杀死了自己的总领.
 
 * 11.欧夫拉茨二号星 - 亚空间迷宫
     * 亚空间陷阱不出现.
@@ -152,14 +152,14 @@ All contributers of ToyBox[https://www.nexusmods.com/warhammer40kroguetrader/mod
 * 1.虚空舰教堂 - 圣物重锤
     * 按下展示柜左侧的按钮即完成解谜.
 
-* 2.虚空舰教堂 - 球中圣物
+* 2.虚空舰教堂 - 安魂谜语
     * 错误选项不会出现.
 
 * 3.军官甲板 - 星象仪
     * 修理颅骨按钮即完成解谜.
 
 * 4.星语者礼拜堂 - 找鬼
-    * 答应帮威斯找鬼即完成解谜.
+    * 答应帮威茨找艾德琳即完成解谜.
 
 ## === DLC3 - 无限藏馆 ===
 
@@ -183,11 +183,9 @@ TBC
 
 方法1:
 
-1. 按下"Win + R"打开"运行".
-2. 把"%userprofile%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\"复制进去, 按回车打开Mod文件夹.
-3. 新建文件夹, 重命名为"SkipPuzzle".
-4. 把"SkipPuzzle.zip"里的文件解压到"SkipPuzzle"文件夹内.
-5. 一切顺利的话, "SkipPuzzle.dll"所在位置应该是"UnityModManager\SkipPuzzle\SkipPuzzle.dll".
+1. 打开压缩文件, 选择 "解压到...".
+2. 目标路径填入 "%userprofile%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\SkipPuzzle", 按回车键确认.
+3. 一切顺利的话, "SkipPuzzle.dll"所在位置应该是"UnityModManager\SkipPuzzle\SkipPuzzle.dll".
 
 
 -- OR --
