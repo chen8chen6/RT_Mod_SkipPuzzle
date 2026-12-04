@@ -60,6 +60,9 @@ Abelard, skip puzzles for me.
 4. Astropathic Chapel - Searching Spectre
     * Promise to find Adeline for Weiss to solve puzzle.
 
+5. Plasma Drive Chambers - Rotate Servitos
+    * Press "Call elevator" to solve puzzle.
+
 ## === DLC3 - Infinite Museion ===
 
 1. Lost Tomb - Colorful Cogitator
@@ -160,6 +163,9 @@ All contributers of ToyBox[https://www.nexusmods.com/warhammer40kroguetrader/mod
 
 4. 星语者礼拜堂 - 找鬼
     * 答应帮威茨找艾德琳即完成解谜.
+
+5. 等离子驱动室 - 旋转吧三机仆
+    * 按电梯键即完成解谜.
 
 ## === DLC3 - 无限藏馆 ===
 

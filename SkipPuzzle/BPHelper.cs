@@ -1,7 +1,6 @@
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Area;
 using Kingmaker.Blueprints.Items;
-using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.Blueprints.Quests;
 using Kingmaker.Designers.EventConditionActionSystem.Actions;
 using Kingmaker.Designers.EventConditionActionSystem.Conditions;
@@ -147,14 +146,26 @@ namespace SkipPuzzle
             return true;
         }
 
-
         public static bool HasEnoughActions(ActionList al, int num = 1)
         {
             return null != al
                 && al.HasActions
                 && al.Actions.Length >= num;
         }
+
         public static bool HasEnoughActions(ActionsHolder ah, int num = 1) { return (null != ah) && HasEnoughActions(ah.Actions, num); }
+
+        public static bool HasNullActions(GameAction[] acts)
+        {
+            if (null == acts) return true;
+
+            foreach (var act in acts)
+            {
+                if (null == act) return true;
+            }
+
+            return false;
+        }
 
         public static void Clear(ref ActionList al) { al.Actions = []; }
     }
