@@ -8,10 +8,10 @@ namespace SkipPuzzle.DLC4_ProcessionalOfTheDamned
     {
         protected override bool SkipPuzzle_impl()
         {
-            return SkipBookShelf();
+            return SkipBookWorm();
         }
 
-        private static bool SkipBookShelf()
+        private static bool SkipBookWorm()
         {
 
             var showBark = ShowBark();

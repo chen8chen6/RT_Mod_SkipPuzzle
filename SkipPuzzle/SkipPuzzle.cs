@@ -43,6 +43,7 @@ namespace SkipPuzzle
                 new MainCampaign.EufratesII(),              //欧夫拉茨二号星
                 new MainCampaign.ArkMechanicusHermetico(),  //隐士之舟
 
+                new DLC4_ProcessionalOfTheDamned.SpearOfBaal(), //巴尔之矛
                 new DLC4_ProcessionalOfTheDamned.VoidHound(),   //虚空猎犬号
             };
 
