@@ -6,8 +6,8 @@ Abelard, skip puzzles for me.
 
 ## === Main Campaign ===
 
-1. Navigator's Station - Reagant Mixing
-    * Get both rewards by interacting with any reagant device.
+1. Navigator's Station - Reagent Mixing
+    * Get both rewards by interacting with any reagent device.
 
 2. Rykad Minoris - Wired Safe
     * Open safe by investigating the safe.

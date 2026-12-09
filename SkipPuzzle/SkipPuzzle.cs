@@ -42,6 +42,8 @@ namespace SkipPuzzle
                 new MainCampaign.QuetzaTemer(),             //格扎尔特默
                 new MainCampaign.EufratesII(),              //欧夫拉茨二号星
                 new MainCampaign.ArkMechanicusHermetico(),  //隐士之舟
+
+                new DLC4_ProcessionalOfTheDamned.VoidHound(),   //虚空猎犬号
             };
 
             foreach (PuzzleHelper helper in helpers)
