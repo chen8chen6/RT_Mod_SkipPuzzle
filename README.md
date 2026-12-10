@@ -1,6 +1,6 @@
 # RT_Mod_SkipPuzzle
 
-Abelard, skip puzzles for me.
+Abelard, slap Tzeentch for me.
 
 # Puzzle to Skip
 
@@ -94,7 +94,7 @@ Abelard, skip puzzles for me.
 
 # Preview:
 
-TBC
+https://www.bilibili.com/video/BV1pMCJzDEHK/
 
 # Installation:
 
@@ -119,7 +119,7 @@ All contributers of ToyBox[https://www.nexusmods.com/warhammer40kroguetrader/mod
 
 # RT_Mod_SkipPuzzle
 
-阿贝拉德, 替我跳过解谜.
+阿贝拉德, 去, 给奸奇一巴掌.
 
 # 可跳过的解谜
 
@@ -213,7 +213,7 @@ All contributers of ToyBox[https://www.nexusmods.com/warhammer40kroguetrader/mod
 
 # 效果预览
 
-TBC
+https://www.bilibili.com/video/BV1pMCJzDEHK/
 
 # 安装:
 
