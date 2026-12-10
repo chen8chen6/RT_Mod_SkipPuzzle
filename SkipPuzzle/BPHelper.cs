@@ -1,3 +1,5 @@
+using HarmonyLib;
+using Kingmaker.AreaLogic.Cutscenes;
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Area;
 using Kingmaker.Blueprints.Items;
@@ -168,5 +170,26 @@ namespace SkipPuzzle
         }
 
         public static void Clear(ref ActionList al) { al.Actions = []; }
+
+        public static FlagUnlocked Condition_FlagUnlocked(string flagId)
+        {
+            var flag = ResourcesLibrary.TryGetBlueprint<BlueprintUnlockableFlag>(flagId);
+            if (null == flag)
+                return null;
+            return new FlagUnlocked() { ConditionFlag = flag };
+        }
+
+        public static bool AppendOnFinished(string cutsceneId, ActionList actions)
+        {
+            var cs = ResourcesLibrary.TryGetBlueprint<Cutscene>(cutsceneId);
+            if (null == cs || null == actions?.Actions)
+                return false;
+
+            if (null == cs.OnFinished)
+                cs.OnFinished = new ActionList() { Actions = [] };
+            cs.OnFinished.Actions = cs.OnFinished.Actions.AddRangeToArray(actions.Actions);
+
+            return true;
+        }
     }
 }
