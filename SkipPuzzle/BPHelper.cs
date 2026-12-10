@@ -191,5 +191,12 @@ namespace SkipPuzzle
 
             return true;
         }
+
+        public static void AppendActions(ActionList al, GameAction[] actsToAppend)
+        {
+            if (null == al.Actions)
+                al.Actions = [];
+            al.Actions = al.Actions.AddRangeToArray(actsToAppend);
+        }
     }
 }

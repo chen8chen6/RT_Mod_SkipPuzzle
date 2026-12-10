@@ -77,6 +77,21 @@ Abelard, skip puzzles for me.
 4. Tirkuaz 4 - Steam Valves
     * Interact with any valve to solve puzzle.
 
+## === DLC4 - Processinal of the Damned ===
+
+1. Spear of Baal - Blood Angel Chest
+    * Incorrect options do NOT show up.
+
+2. Aeldari Flagship - Xenos Phantom
+    * Finish dialog to solve puzzle.
+
+3. Void Hound - Bookworm
+    * Interact with any bookshelf to solve puzzle.
+
+4. Void Hound - Security Passage
+    * Fix the skull scaner to disarm traps.
+    * Interact with any valve to cut gas off.
+
 # Preview:
 
 TBC
@@ -180,6 +195,21 @@ All contributers of ToyBox[https://www.nexusmods.com/warhammer40kroguetrader/mod
 
 4. 提库阿兹4号 - 蒸汽阀门
     * 与任意阀门交互即完成解谜.
+
+## === DLC4 - 亡者行军 ===
+
+1. 巴尔之矛 - 圣血天使宝箱
+    * 错误选项不会出现.
+
+2. 艾达灵族旗舰 - 异形幻影
+    * 对话结束即完成解谜.
+
+3. 虚空猎犬号 - 书虫
+    * 与任意书架交互即完成解谜.
+
+4. 虚空猎犬号 - 安保通道
+    * 修复伺服颅骨即解除陷阱.
+    * 与任意阀门交互即隔离毒气.
 
 # 效果预览
 
